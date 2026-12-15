@@ -1,0 +1,13 @@
+require "rake/testtask"
+
+Rake::TestTask.new do |t|
+  t.libs << "lib"
+  t.pattern = "test/**/*_test.rb"
+end
+
+desc 'Run one or more days, e.g. rake "run[1]" or rake "run[1 2]"'
+task :run, [:days] do |_, args|
+  ruby "-Ilib", "bin/aoc", *args[:days].to_s.split
+end
+
+task default: :test

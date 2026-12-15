@@ -1,0 +1,44 @@
+#!/usr/bin/env ruby
+# CLI entry point.
+#
+#   ruby -Ilib bin/aoc               # every implemented day, real input
+#   ruby -Ilib bin/aoc 1             # day 1, real input
+#   ruby -Ilib bin/aoc --sample 2    # day 2, sample input
+#   ruby -Ilib bin/aoc 1 2           # days 1 and 2
+
+$LOAD_PATH.unshift File.expand_path("../lib", __dir__)
+require "aoc"
+
+args = ARGV.dup
+kind = args.delete("--sample") ? :sample : :input
+
+days = args.map(&:to_i).reject(&:zero?)
+days = Aoc.registry.keys.sort if days.empty?
+
+days.each do |day|
+  puzzle = Aoc.registry[day]
+  unless puzzle
+    warn "Day #{day} is not implemented yet."
+    next
+  end
+
+  begin
+    input = Aoc::Input.read(day, kind: kind)
+  rescue Errno::ENOENT
+    label = kind == :input ? "input" : "sample"
+    warn "Missing #{label} for day #{day}: #{Aoc::Input.path(day, kind: kind)}"
+    warn kind == :input ? "Add your puzzle input there, or run with --sample." : "Add the sample from the statement there."
+    exit 1
+  end
+
+  (1..2).each do |part|
+    result =
+      begin
+        puzzle.public_send(:"part#{part}", input)
+      rescue NotImplementedError => e
+        "not implemented yet (#{e.message})"
+      end
+
+    puts "Day #{day} · part #{part}: #{result}"
+  end
+end
