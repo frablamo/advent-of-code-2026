@@ -1,6 +1,6 @@
 # Advent of Code 2026 — Ruby
 
-Minimal scaffold for Advent of Code 2026 with no external gems. Tests use
+Ruby solutions for Advent of Code 2026 with no external gems. Tests use
 Minitest from the standard library.
 
 ## Requirements
@@ -47,11 +47,10 @@ rake "run[1 --sample]" # day 1 against the sample
 
 ## Adding a day
 
-1. Copy `lib/days/day01.rb` to `lib/days/dayNN.rb` and implement `part1`/`part2`.
+1. Copy an existing `lib/days/dayNN.rb` to the new day and implement `part1`/`part2`.
 2. Add the sample input from the statement to `samples/dayNN.txt`.
 3. Register the new class in `lib/registry.rb`.
-4. Copy `test/day01_test.rb` to `test/dayNN_test.rb` and update the expected
-   values.
+4. Add a matching `test/dayNN_test.rb` that checks both parts against the sample.
 
 ## Notes
 

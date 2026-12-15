@@ -7,12 +7,19 @@ external gems, Minitest from the standard library.
 | ----------------- | -------- | -------------------- | ----------- |
 | [`ruby/`](./ruby) | Ruby 4   | `ruby -Ilib bin/aoc` | `rake test` |
 
-`ruby/day01` implements the top/bottom three IDs example: `part1` returns the
-three most frequent IDs, `part2` multiplies the three least common ones.
+## Usage
 
-Conventions:
+```bash
+cd ruby
+rake test                       # run every test
+ruby -Ilib bin/aoc              # run every day against inputs/
+ruby -Ilib bin/aoc 1            # run a single day
+ruby -Ilib bin/aoc --sample 1   # run a day against its sample
+```
 
-- `samples/` holds the example inputs from the statements (committed).
-- `inputs/` holds personal puzzle inputs (git-ignored).
-- Each day is registered in `lib/registry.rb` and has one test file using its
-  sample.
+## Conventions
+
+- `ruby/samples/` holds the example inputs from the statements (committed).
+- `ruby/inputs/` holds personal puzzle inputs (git-ignored).
+- Each day is registered in `ruby/lib/registry.rb` and has one test file using
+  its sample.
