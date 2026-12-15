@@ -3,6 +3,9 @@
 Ruby implementation of the Advent of Code 2026 puzzles: one file per day, no
 external gems, Minitest from the standard library.
 
+This repository is built through **agentic development**: an AI coding agent
+writes the solutions, runs the tests and commits the changes.
+
 | Folder            | Language | Runner               | Tests       |
 | ----------------- | -------- | -------------------- | ----------- |
 | [`ruby/`](./ruby) | Ruby 4   | `ruby -Ilib bin/aoc` | `rake test` |
